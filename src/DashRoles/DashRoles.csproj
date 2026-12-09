@@ -28,7 +28,6 @@
 
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
     <Error Condition="'$(BepInExCoreDir)' == ''" Text="Set BepInExCoreDir to the BepInExFusion core directory." />
-    <Error Condition="'$(AmongUsManagedDir)' == ''" Text="Set AmongUsManagedDir to the Among Us Managed directory." />
     <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.Core.dll')" Text="BepInEx.Core.dll was not found under BepInExCoreDir." />
     <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll')" Text="BepInEx.Unity.IL2CPP.dll was not found under BepInExCoreDir." />
     <Error Condition="!Exists('$(BepInExCoreDir)/0Harmony.dll')" Text="0Harmony.dll was not found under BepInExCoreDir." />

@@ -26,7 +26,7 @@ This repository was created empty. This first foundation commit establishes the 
 Example:
 
 ```powershell
-dotnet build .\src\DashRoles\DashRoles.csproj -p:BepInExCoreDir="C:\Among Us\BepInEx\core" -p:AmongUsManagedDir="C:\Among Us\Among Us_Data\Managed"
+dotnet build .\src\DashRoles\DashRoles.csproj -p:BepInExCoreDir="C:\Among Us\BepInEx\core"
 ```
 
 Do not mix reference assemblies from different Among Us or BepInExFusion versions.

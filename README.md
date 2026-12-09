@@ -21,8 +21,7 @@ This repository was created empty. This first foundation commit establishes the 
 
 - .NET SDK 6.0 or the compatible SDK used by the installed BepInExFusion runtime.
 - BepInEx 6 IL2CPP / BepInExFusion reference assemblies from the target PC installation.
-- Among Us managed Unity assemblies from the same game build.
-- Set the MSBuild properties `BepInExCoreDir` and `AmongUsManagedDir` to the corresponding directories.
+- Set the MSBuild property `BepInExCoreDir` to the BepInExFusion core directory. Game assemblies will be added as references when the game-specific hooks are implemented.
 
 Example:
 

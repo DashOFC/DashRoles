@@ -1,21 +1,21 @@
 # Dash Roles
 
-Dash Roles is the PC-first in-game role framework for SunDash and Among Us.
+Dash Roles is the PC-first in-game role framework for Among Us.
 
 ## Product direction
 
-- The SunDash launcher will later let each player enable or disable Dash Roles.
-- The plugin itself runs inside Among Us; it is not a separate game or external overlay.
-- The in-game entry point is **Dash Mods**, shown while the player is in a room.
+- Dash Roles runs inside Among Us; it is not a separate game or external overlay.
+- Pressing **F1** opens the **Dash Roles** screen, where the host selects and enables roles. Pressing F1 again toggles the screen closed; **Esc** closes it.
+- There is no in-game button or screen named "Dash Mods" in this design. **Dash Mods** is reserved for a separate, future feature and is not part of the current role-selection flow.
 - The first planned role is **Metavíbora**: an Impostor role with Viper-style killing and Shapeshifter abilities.
 - Only the host of a private room may enable roles.
 - When a role is active, every player must have a compatible Dash Roles installation. Clients that cannot prove compatibility must be rejected by the host.
 
 ## Current implementation status
 
-This repository was created empty. This first foundation commit establishes the plugin project, role metadata, menu state, room rules, and a versioned compatibility-handshake contract.
+This repository was created empty. The current foundation establishes the plugin project, role metadata, UI-independent menu state (including the F1/Esc behavior), room rules, and a versioned compatibility-handshake contract.
 
-**Not yet implemented or verified:** game-specific lobby hooks, visible in-game Dash Mods button/menu, actual Metavíbora assignment and Viper kill/shapeshift behavior, Hazel/network handshake integration, and automatic kick through the Among Us networking API. Those pieces depend on the exact Among Us 2026.11.3 / BepInExFusion assemblies and method signatures used by the SunDash PC installation. The current repository does not contain those SDK/game references, so this foundation must not be described as a playable release yet.
+**Not yet implemented or verified:** the actual F1 input hook, rendered Unity Dash Roles screen, game-specific lobby hooks, actual Metavíbora assignment and Viper kill/shapeshift behavior, Hazel/network handshake integration, and automatic kick through the Among Us networking API. Those pieces depend on the exact Among Us 2026.11.3 / BepInExFusion assemblies and method signatures used by the target PC installation. The current repository does not contain those SDK/game references, so this foundation must not be described as a playable release yet.
 
 ## Build prerequisites
 
@@ -34,7 +34,7 @@ Do not mix reference assemblies from different Among Us or BepInExFusion version
 ## Planned structure
 
 - `src/DashRoles/Core`: role definitions, activation rules, compatibility protocol.
-- `src/DashRoles/UI`: menu state and keyboard behavior.
+- `src/DashRoles/UI`: Dash Roles menu state and keyboard behavior.
 - `src/DashRoles/Plugin.cs`: BepInEx IL2CPP entry point.
 
 ## Safety and compatibility rules

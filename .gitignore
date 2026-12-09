@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+lib/
+BepInEx/
+Among Us/

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DashRoles</AssemblyName>
+    <RootNamespace>DashRoles</RootNamespace>
+    <Version>0.1.0</Version>
+    <Description>SunDash in-game role framework for Among Us (PC first).</Description>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExCoreDir)/BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(BepInExCoreDir)' == ''" Text="Set BepInExCoreDir to the BepInExFusion core directory." />
+    <Error Condition="'$(AmongUsManagedDir)' == ''" Text="Set AmongUsManagedDir to the Among Us Managed directory." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.Core.dll')" Text="BepInEx.Core.dll was not found under BepInExCoreDir." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll')" Text="BepInEx.Unity.IL2CPP.dll was not found under BepInExCoreDir." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/0Harmony.dll')" Text="0Harmony.dll was not found under BepInExCoreDir." />
+  </Target>
+</Project>

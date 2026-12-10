@@ -1,44 +1,36 @@
 # Dash Roles
 
-Dash Roles is the PC-first in-game role framework for Among Us.
+Dash Roles is a PC-only in-game role mod for Among Us. It is independent from SunDash and is not an external overlay.
 
-## Product direction
+## Current status (0.2.0 development)
 
-- Dash Roles runs inside Among Us; it is not a separate game or external overlay.
-- **Only the host** can press **F1** to open the **Dash Roles** screen. Non-host players cannot open it; F1 does nothing for them.
-- Pressing F1 again toggles the host screen closed; **Esc** closes it.
-- There is no in-game button or screen named "Dash Mods" in this design. **Dash Mods** is reserved for a separate, future feature.
-- The host can enable **Metavíbora** only in a private room.
-- While Metavíbora is enabled, the host can configure the shapeshift cooldown, shapeshift duration, and Viper body-dissolve time. Initial values are 30, 10, and 10 seconds respectively, with bounded validation and a reset-to-defaults operation.
-- Metavíbora is an Impostor role with Viper-style killing and Shapeshifter abilities.
-- When a role is active, every player must have a compatible Dash Roles installation. Clients that cannot prove compatibility must be rejected by the host.
+Implemented in this branch:
+- BepInEx IL2CPP plugin entry point.
+- In-game Unity IMGUI window named **Dash Roles**.
+- Host-only F1 open/close behavior; non-host clients do not receive a menu.
+- Escape closes the menu.
+- Reflection-based host/private-lobby detection that fails closed when the game state cannot be confirmed.
+- Metavíbora timing controls with defaults of 30s shapeshift cooldown, 10s shapeshift duration, and 10s body dissolve time, plus reset.
 
-## Current implementation status
+Not yet implemented:
+- Authoritative network synchronization of role activation and settings.
+- Actual Metavíbora assignment.
+- Combining Viper kill/dissolve behavior with Shapeshifter ability.
+- Applying the timing values to the live Among Us ability systems.
+- Session-bound compatibility handshake and automatic kick of clients without a compatible mod.
 
-The repository foundation now includes role metadata, host-only F1 menu state, private-room activation rules, and a host-only Metavíbora settings model with default values, range validation, and reset behavior.
-
-**Not yet implemented or verified:** the actual F1 input hook, rendered Unity Dash Roles screen and controls, game-specific lobby hooks, actual Metavíbora assignment and Viper kill/shapeshift behavior, applying these timing settings to Among Us' real ability systems, Hazel/network handshake integration, and automatic kick through the Among Us networking API. Those pieces depend on the exact Among Us 2026.11.3 / BepInExFusion assemblies and method signatures used by the target PC installation. This repository must not be described as a playable release yet.
+The menu intentionally does not claim that Metavíbora is active until those gameplay and network systems exist. Do not distribute this development build as a playable role release.
 
 ## Build prerequisites
 
-- .NET SDK 6.0 or the compatible SDK used by the installed BepInExFusion runtime.
-- BepInEx 6 IL2CPP / BepInExFusion reference assemblies from the target PC installation.
-- Set the MSBuild property `BepInExCoreDir` to the BepInExFusion core directory. Game assemblies will be added as references when the game-specific hooks are implemented.
+- .NET SDK 6.0.
+- BepInEx 6 IL2CPP core assemblies from the same installation used for testing.
+- Generated Among Us interop assemblies in `Among Us/BepInEx/interop`, including `Assembly-CSharp.dll`, `UnityEngine.CoreModule.dll`, and `UnityEngine.IMGUIModule.dll`.
 
-Example:
+Example PowerShell build:
 
 ```powershell
-dotnet build .\src\DashRoles\DashRoles.csproj -p:BepInExCoreDir="C:\Among Us\BepInEx\core"
+dotnet build .\src\DashRoles\DashRoles.csproj -p:AmongUsDir="C:\Program Files (x86)\Steam\steamapps\common\Among Us"
 ```
 
-Do not mix reference assemblies from different Among Us or BepInExFusion versions.
-
-## Planned structure
-
-- `src/DashRoles/Core`: role definitions, activation rules, compatibility protocol, role settings.
-- `src/DashRoles/UI`: Dash Roles menu state and keyboard behavior.
-- `src/DashRoles/Plugin.cs`: BepInEx IL2CPP entry point.
-
-## Safety and compatibility rules
-
-The host is authoritative. A client-side launcher toggle is not proof that a player has loaded the plugin. The eventual lobby handshake must be performed by the game plugin, tied to the current room/session, and validated by the host before the player is allowed to remain in a role-enabled room. Missing, invalid, or incompatible responses must fail closed. Public rooms must never allow Dash Roles activation.
+The plugin must be built against the exact game/BepInEx version used in testing. This repository change has not yet been compiled or tested in-game.

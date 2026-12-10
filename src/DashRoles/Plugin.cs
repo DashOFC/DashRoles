@@ -19,7 +19,8 @@ public sealed class Plugin : BasePlugin
         AddComponent<DashRolesBehaviour>();
 
         Log.LogInfo($"Dash Roles {PluginVersion} carregado. Feito por Dash.");
-        Log.LogInfo("Menu host-only registrado: F1 abre/fecha e Esc fecha.");
-        Log.LogWarning("Atribuição da Metavíbora, habilidades e handshake de rede ainda estão bloqueados até os adapters de jogo serem concluídos.");
+        Log.LogInfo("Painel exclusivo do Host: F1 abre/fecha e Esc fecha.");
+        Log.LogInfo("Modelo desejado: somente o Host instala o mod; clientes vanilla entram normalmente.");
+        Log.LogWarning("O toggle da Metavibora ainda é configuração de interface; a habilidade real e a sincronização com clientes vanilla ainda precisam ser implementadas e testadas.");
     }
 }

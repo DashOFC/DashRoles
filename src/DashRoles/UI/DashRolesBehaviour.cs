@@ -1,0 +1,104 @@
+using System;
+using DashRoles.Game;
+using Il2CppInterop.Runtime.Injection;
+using UnityEngine;
+
+namespace DashRoles.UI;
+
+/// <summary>
+/// IL2CPP Unity entry point for the host-only Dash Roles screen.
+/// Gameplay activation remains locked until the authoritative network and
+/// role adapters are connected.
+/// </summary>
+public sealed class DashRolesBehaviour : MonoBehaviour
+{
+    private readonly DashRolesMenuState _menu = new();
+    private Rect _window = new(0, 0, 470, 360);
+    private bool _registered;
+
+    public DashRolesBehaviour(IntPtr ptr) : base(ptr) { }
+
+    public static void Register()
+    {
+        ClassInjector.RegisterTypeInIl2Cpp<DashRolesBehaviour>();
+    }
+
+    private void Update()
+    {
+        if (!GameContext.TryGetHostState(out var isHost) || !isHost)
+        {
+            _menu.Close();
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.F1))
+            _menu.HandleF1(true, isHost);
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+            _menu.HandleEscape(true);
+    }
+
+    private void OnGUI()
+    {
+        if (!_menu.IsOpen)
+            return;
+
+        _window.x = (Screen.width - _window.width) / 2f;
+        _window.y = (Screen.height - _window.height) / 2f;
+        _window = GUILayout.Window(
+            730241,
+            _window,
+            (GUI.WindowFunction)DrawWindow,
+            "Dash Roles",
+            GUILayout.Width(470),
+            GUILayout.Height(360));
+    }
+
+    private void DrawWindow(int id)
+    {
+        GUILayout.Label("Painel exclusivo do Host");
+        GUILayout.Space(8);
+
+        var hostKnown = GameContext.TryGetHostState(out var isHost);
+        var lobbyKnown = GameContext.TryGetPrivateLobbyState(out var isPrivate);
+        GUILayout.Label(hostKnown && isHost ? "Host confirmado" : "Host não confirmado");
+        GUILayout.Label(lobbyKnown
+            ? (isPrivate ? "Sala privada detectada" : "Sala pública detectada")
+            : "Não foi possível confirmar o tipo da sala");
+
+        GUILayout.Space(12);
+        GUILayout.Label("METAVÍBORA");
+        GUILayout.Label("Impostor • Víbora + Metamorfo");
+        GUILayout.Label("A ativação está bloqueada até a integração de rede e das habilidades do jogo estar pronta.");
+
+        var settings = _menu.MetaviboraSettings;
+        DrawSetting("Recarga do Metamorfo", settings.ShapeshiftCooldownSeconds,
+            MetaviboraSettings.MinCooldownSeconds, MetaviboraSettings.MaxCooldownSeconds,
+            value => _menu.TrySetShapeshiftCooldown(value, isHost));
+        DrawSetting("Duração do Metamorfo", settings.ShapeshiftDurationSeconds,
+            MetaviboraSettings.MinDurationSeconds, MetaviboraSettings.MaxDurationSeconds,
+            value => _menu.TrySetShapeshiftDuration(value, isHost));
+        DrawSetting("Dissolução do corpo", settings.BodyDissolveSeconds,
+            MetaviboraSettings.MinDissolveSeconds, MetaviboraSettings.MaxDissolveSeconds,
+            value => _menu.TrySetBodyDissolveTime(value, isHost));
+
+        GUILayout.Space(8);
+        if (GUILayout.Button("Restaurar padrões (30 / 10 / 10)"))
+            _menu.ResetMetaviboraSettings(isHost);
+
+        GUILayout.Space(6);
+        GUILayout.Label("F1: abrir/fechar     Esc: fechar");
+        GUI.DragWindow();
+    }
+
+    private void DrawSetting(string label, float value, float min, float max, Action<float> set)
+    {
+        GUILayout.BeginHorizontal();
+        GUILayout.Label($"{label}: {value:0}s", GUILayout.Width(250));
+        if (GUILayout.Button("-", GUILayout.Width(38)))
+            set(Mathf.Clamp(value - 1f, min, max));
+        if (GUILayout.Button("+", GUILayout.Width(38)))
+            set(Mathf.Clamp(value + 1f, min, max));
+        GUILayout.EndHorizontal();
+    }
+}

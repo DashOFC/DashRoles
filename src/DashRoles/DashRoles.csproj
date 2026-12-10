@@ -46,6 +46,10 @@
       <HintPath>$(InteropDir)/UnityEngine.IMGUIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(InteropDir)/UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
@@ -56,5 +60,6 @@
     <Error Condition="'$(InteropDir)' == '' or !Exists('$(InteropDir)/Assembly-CSharp.dll')" Text="Set InteropDir to Among Us/BepInEx/interop. The installed game interop assemblies are required." />
     <Error Condition="!Exists('$(InteropDir)/UnityEngine.CoreModule.dll')" Text="UnityEngine.CoreModule.dll was not found in the interop directory." />
     <Error Condition="!Exists('$(InteropDir)/UnityEngine.IMGUIModule.dll')" Text="UnityEngine.IMGUIModule.dll was not found in the interop directory." />
+    <Error Condition="!Exists('$(InteropDir)/UnityEngine.InputLegacyModule.dll')" Text="UnityEngine.InputLegacyModule.dll was not found in the interop directory." />
   </Target>
 </Project>

@@ -14,7 +14,7 @@ public sealed class DashRolesBehaviour : MonoBehaviour
 {
     private readonly DashRolesMenuState _menu = new();
     private Rect _window = new(0, 0, 470, 360);
-    private bool _registered;
+    private bool _positioned;
 
     public DashRolesBehaviour(IntPtr ptr) : base(ptr) { }
 
@@ -43,8 +43,13 @@ public sealed class DashRolesBehaviour : MonoBehaviour
         if (!_menu.IsOpen)
             return;
 
-        _window.x = (Screen.width - _window.width) / 2f;
-        _window.y = (Screen.height - _window.height) / 2f;
+        if (!_positioned)
+        {
+            _window.x = (Screen.width - _window.width) / 2f;
+            _window.y = (Screen.height - _window.height) / 2f;
+            _positioned = true;
+        }
+
         _window = GUILayout.Window(
             730241,
             _window,

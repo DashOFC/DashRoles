@@ -6,9 +6,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>DashRoles</AssemblyName>
     <RootNamespace>DashRoles</RootNamespace>
-    <Version>0.1.0</Version>
-    <Description>SunDash in-game role framework for Among Us (PC first).</Description>
+    <Version>0.2.0</Version>
+    <Description>Dash Roles in-game role framework for Among Us (PC).</Description>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">$(AmongUsDir)/BepInEx/core</BepInExCoreDir>
+    <InteropDir Condition="'$(InteropDir)' == ''">$(AmongUsDir)/BepInEx/interop</InteropDir>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,16 +22,44 @@
       <HintPath>$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInExCoreDir)/Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="0Harmony">
       <HintPath>$(BepInExCoreDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.Common">
+      <HintPath>$(BepInExCoreDir)/BepInEx.Unity.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AmongUsInterop">
+      <HintPath>$(InteropDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(InteropDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(InteropDir)/UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(InteropDir)/UnityEngine.InputLegacyModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
 
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
-    <Error Condition="'$(BepInExCoreDir)' == ''" Text="Set BepInExCoreDir to the BepInExFusion core directory." />
-    <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.Core.dll')" Text="BepInEx.Core.dll was not found under BepInExCoreDir." />
-    <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll')" Text="BepInEx.Unity.IL2CPP.dll was not found under BepInExCoreDir." />
-    <Error Condition="!Exists('$(BepInExCoreDir)/0Harmony.dll')" Text="0Harmony.dll was not found under BepInExCoreDir." />
+    <Error Condition="'$(BepInExCoreDir)' == '' or !Exists('$(BepInExCoreDir)/BepInEx.Core.dll')" Text="Set BepInExCoreDir to the installed BepInEx/core directory." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll')" Text="BepInEx.Unity.IL2CPP.dll was not found." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/Il2CppInterop.Runtime.dll')" Text="Il2CppInterop.Runtime.dll was not found." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/0Harmony.dll')" Text="0Harmony.dll was not found." />
+    <Error Condition="'$(InteropDir)' == '' or !Exists('$(InteropDir)/Assembly-CSharp.dll')" Text="Set InteropDir to Among Us/BepInEx/interop. The installed game interop assemblies are required." />
+    <Error Condition="!Exists('$(InteropDir)/UnityEngine.CoreModule.dll')" Text="UnityEngine.CoreModule.dll was not found in the interop directory." />
+    <Error Condition="!Exists('$(InteropDir)/UnityEngine.IMGUIModule.dll')" Text="UnityEngine.IMGUIModule.dll was not found in the interop directory." />
+    <Error Condition="!Exists('$(InteropDir)/UnityEngine.InputLegacyModule.dll')" Text="UnityEngine.InputLegacyModule.dll was not found in the interop directory." />
   </Target>
 </Project>

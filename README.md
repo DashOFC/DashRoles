@@ -2,24 +2,30 @@
 
 Dash Roles is a PC-only in-game role mod for Among Us. It is independent from SunDash and is not an external overlay.
 
-## Current status (0.2.0 development)
+## Design target
 
-Implemented in this branch:
+- Only the room Host installs and runs Dash Roles.
+- Other players join with the unmodified/vanilla Among Us client.
+- No compatibility handshake and no automatic kick for players without the mod.
+- The Host opens the configuration panel with F1; Esc closes it.
+- The custom ability is intended to make the vanilla Shapeshifter/Metamorfo use the Viper-style body dissolve on kill.
+- The feature is restricted to private rooms and host authority.
+
+## Development status
+
+The current branch contains:
 - BepInEx IL2CPP plugin entry point.
-- In-game Unity IMGUI window named **Dash Roles**.
-- Host-only F1 open/close behavior; non-host clients do not receive a menu.
-- Escape closes the menu.
-- Reflection-based host/private-lobby detection that fails closed when the game state cannot be confirmed.
-- Metavíbora timing controls with defaults of 30s shapeshift cooldown, 10s shapeshift duration, and 10s body dissolve time, plus reset.
+- Host-only Unity IMGUI configuration window.
+- A host-only Metavíbora enable toggle in the menu.
+- Timing controls: 30s shapeshift cooldown, 10s shapeshift duration, and 10s body dissolve default values.
 
-Not yet implemented:
-- Authoritative network synchronization of role activation and settings.
-- Actual Metavíbora assignment.
-- Combining Viper kill/dissolve behavior with Shapeshifter ability.
-- Applying the timing values to the live Among Us ability systems.
-- Session-bound compatibility handshake and automatic kick of clients without a compatible mod.
+Still required before this is a playable release:
+- Implement actual role/ability behavior against the exact Among Us build.
+- Verify that the host can trigger the vanilla Viper dissolve behavior for the Metamorfo.
+- Verify that vanilla clients receive the resulting kill/body state correctly without installing Dash Roles.
+- Apply settings to the live game systems and test in a private multiplayer room.
 
-The menu intentionally does not claim that Metavíbora is active until those gameplay and network systems exist. Do not distribute this development build as a playable role release.
+Important: the menu toggle and settings are configuration state only at this stage. They do not yet activate the gameplay ability. The code has not been compiled or tested in-game; do not distribute this development build as a playable release.
 
 ## Build prerequisites
 
@@ -32,5 +38,3 @@ Example PowerShell build:
 ```powershell
 dotnet build .\src\DashRoles\DashRoles.csproj -p:AmongUsDir="C:\Program Files (x86)\Steam\steamapps\common\Among Us"
 ```
-
-The plugin must be built against the exact game/BepInEx version used in testing. This repository change has not yet been compiled or tested in-game.
